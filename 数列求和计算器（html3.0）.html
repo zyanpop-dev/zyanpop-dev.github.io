@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数列求和计算器 | 等差数列·等比数列·平方数列·斐波那契数列</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', '微软雅黑', 'PingFang SC', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 28px 32px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            background: #facc15;
+            color: #1e293b;
+            font-size: 20px;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 28px 32px 32px;
+            background: #ffffff;
+        }
+
+        .section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+            border-left: 4px solid #3b82f6;
+            padding-left: 12px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #e2e8f0;
+            color: #1e293b;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn.active {
+            background: #fff9c4;
+            color: #00b4d8;
+        }
+
+        .btn-primary {
+            background: #10b981;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 12px 28px;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .btn-primary:hover {
+            background: #0d9488;
+        }
+
+        .btn-copy {
+            background: #64748b;
+            color: #2d3748;
+            padding: 6px 18px;
+            font-size: 13px;
+        }
+
+        .btn-other {
+            background: #f59e0b;
+            color: #2d3748;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-other:hover {
+            background: #d97706;
+        }
+
+        .ai-badge {
+            background: #8b5cf6;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 20px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .input-row label {
+            min-width: 90px;
+            font-weight: 500;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .input-row input {
+            flex: 1;
+            min-width: 160px;
+            padding: 10px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .input-row input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 8px;
+            padding-left: 8px;
+        }
+
+        .output-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .output-header {
+            background: #f1f5f9;
+            padding: 12px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .output-header span {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .output-content {
+            background: #1e293b;
+            color: #e2e8f0;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 12px;
+            color: #94a3b8;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 640px) {
+            .content {
+                padding: 20px;
+            }
+            .input-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .input-row input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1>📐 数列求和计算器 <span>Σ</span></h1>
+        <p>等差数列 · 等比数列 · 平方数列 · 斐波那契数列 | 原版方法 + AI协助扩展方法</p>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <div class="section-title">❶ 选择数列类型</div>
+            <div class="btn-group" id="typeGroup">
+                <button class="btn" data-type="A">A. 等差数列</button>
+                <button class="btn" data-type="B">B. 等比数列</button>
+                <button class="btn" data-type="C">C. 平方数列</button>
+                <button class="btn" data-type="D">D. 斐波那契数列</button>
+            </div>
+        </div>
+
+        <div class="section" id="paramsSection">
+            <div class="section-title">❷ 输入参数</div>
+            <div id="paramsContent">请先选择数列类型</div>
+        </div>
+
+        <div class="section" id="methodSection" style="display:none">
+            <div class="section-title">❸ 选择求和方法</div>
+            <div class="btn-group" id="methodGroup"></div>
+            <div style="margin-top: 16px;">
+                <button class="btn btn-other" id="otherMethodBtn">🔧 其它方法</button>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" id="calcBtn">✨ 计算求和 ✨</button>
+
+        <div class="output-section">
+            <div class="output-header">
+                <span>📊 计算结果</span>
+                <button class="btn btn-copy" id="copyBtn">📋 复制结果</button>
+            </div>
+            <div class="output-content" id="outputText">等待输入...</div>
+        </div>
+        <footer>原版方法：倒序相加法、公差求和法、等比求和公式、平方公式、组合数求和、斐波那契递推/通项/矩阵/恒等式<br>🤖 AI协助扩展：平均值法、错位相减法、立方差法、特征根法等</footer>
+    </div>
+</div>
+
+<script>
+    let currentType = null;
+    let currentMethod = null;
+    let paramsWidgets = {};
+
+    // ========== 等差数列的各种方法 ==========
+    // 原版方法：倒序相加法
+    function arithmeticSumMethod1(a, b, c) {
+        const sn = (a + b) * c / 2;
+        return {
+            name: "倒序相加法",
+            process: `倒序相加法：将数列正序和倒序相加，每对之和为${a}+${b}=${a+b}，共${c}项，所以Sn=(${a}+${b})×${c}/2`,
+            result: sn,
+            isOriginal: true
+        };
+    }
+
+    // 原版方法：公差求和法
+    function arithmeticSumMethod2(a, c, d) {
+        const sn = a * c + c * (c - 1) * d / 2;
+        return {
+            name: "公差求和法",
+            process: `公差求和法：Sn = n×a₁ + n(n-1)d/2 = ${c}×${a} + ${c}×${c-1}×${d}/2`,
+            result: sn,
+            isOriginal: true
+        };
+    }
+
+    // 🤖 AI协助：平均值法
+    function arithmeticSumMethod3(a, b, c) {
+        const sn = (a + b) / 2 * c;
+        return {
+            name: "平均值法 #AI协助",
+            process: `平均值法：首末项的平均值乘以项数 = (${a}+${b})/2 × ${c}`,
+            result: sn,
+            isOriginal: false
+        };
+    }
+
+    // ========== 等比数列的各种方法 ==========
+    // 原版方法：数列求和公式
+    function geometricSumMethod1(a, q, n) {
+        const sn = a * (1 - Math.pow(q, n)) / (1 - q);
+        return {
+            name: "数列求和公式",
+            process: `等比数列求和公式：Sn = a₁(1-qⁿ)/(1-q) = ${a}×(1-${q}^${n})/(1-${q})`,
+            result: sn,
+            isOriginal: true
+        };
+    }
+
+    // 原版方法：无穷递减等比数列求和
+    function geometricSumMethod2(a, q) {
+        if (Math.abs(q) >= 1) return null;
+        const sn = a / (1 - q);
+        return {
+            name: "无穷递减等比数列求和",
+            process: `无穷等比数列求和公式：S∞ = a₁/(1-q) = ${a}/(1-${q})`,
+            result: sn,
+            isOriginal: true
+        };
+    }
+
+    // 🤖 AI协助：错位相减法
+    function geometricSumMethod3(a, q, n) {
+        const sn = a * (1 - Math.pow(q, n)) / (1 - q);
+        return {
+            name: "错位相减法 #AI协助",
+            process: `错位相减法：设Sn = a + aq + aq² + ... + aqⁿ⁻¹，两边乘以q得qSn = aq + aq² + ... + aqⁿ，相减得(1-q)Sn = a(1-qⁿ)，因此Sn = a(1-qⁿ)/(1-q)`,
+            result: sn,
+            isOriginal: false
+        };
+    }
+
+    // ========== 平方数列的各种方法 ==========
+    // 原版方法：平方公式
+    function squareSumMethod1(n) {
+        const sn = n * (n + 1) * (2 * n + 1) / 6;
+        return {
+            name: "平方公式法",
+            process: `平方和公式：1²+2²+...+n² = n(n+1)(2n+1)/6 = ${n}×${n+1}×${2*n+1}/6`,
+            result: sn,
+            isOriginal: true
+        };
+    }
+
+    // 原版方法：组合数求和
+    function squareSumMethod2(n) {
+        const sn = (n + 1) * n * (n - 1) / 3 + n * (n + 1) / 2;
+        return {
+            name: "组合数求和法",
+            process: `组合数法：利用k² = 2·C(k,2) + C(k,1)，求和得Sn = 2·C(n+1,3) + C(n+1,2) = ${(n+1)*n*(n-1)/3} + ${(n+1)*n/2}`,
+            result: sn,
+            isOriginal: true
+        };
+    }
+
+    // 🤖 AI协助：立方差法
+    function squareSumMethod3(n) {
+        const sn = n * (n + 1) * (2 * n + 1) / 6;
+        return {
+            name: "立方差法 #AI协助",
+            process: `立方差法：利用(k+1)³ - k³ = 3k² + 3k + 1，累加后解得∑k² = n(n+1)(2n+1)/6`,
+            result: sn,
+            isOriginal: false
+        };
+    }
+
+    // ========== 斐波那契数列的各种方法 ==========
+    function fibonacciIterative(n) {
+        if (n <= 0) return { sequence: [], sum: 0 };
+        if (n === 1) return { sequence: [1], sum: 1 };
+        if (n === 2) return { sequence: [1, 1], sum: 2 };
+        let fib = [1, 1];
+        for (let i = 2; i < n; i++) {
+            fib.push(fib[i-1] + fib[i-2]);
+        }
+        const sum = fib.reduce((a,b) => a + b, 0);
+        return { sequence: fib, sum: sum };
+    }
+
+    function fibonacciFormula(n) {
+        if (n <= 0) return 0;
+        const phi = (1 + Math.sqrt(5)) / 2;
+        const psi = (1 - Math.sqrt(5)) / 2;
+        return Math.round((Math.pow(phi, n) - Math.pow(psi, n)) / Math.sqrt(5));
+    }
+
+    function fibonacciMatrix(n) {
+        if (n <= 0) return 0;
+        if (n === 1 || n === 2) return 1;
+        function mul(a, b) {
+            return [
+                [a[0][0]*b[0][0] + a[0][1]*b[1][0], a[0][0]*b[0][1] + a[0][1]*b[1][1]],
+                [a[1][0]*b[0][0] + a[1][1]*b[1][0], a[1][0]*b[0][1] + a[1][1]*b[1][1]]
+            ];
+        }
+        function pow(mat, p) {
+            let res = [[1,0],[0,1]];
+            while (p > 0) {
+                if (p & 1) res = mul(res, mat);
+                mat = mul(mat, mat);
+                p >>= 1;
+            }
+            return res;
+        }
+        const base = [[1,1],[1,0]];
+        const result = pow(base, n-1);
+        return result[0][0];
+    }
+
+    // 原版方法：递推求和法
+    function fibonacciSumMethod1(n) {
+        const { sequence, sum } = fibonacciIterative(n);
+        return {
+            name: "递推求和法",
+            process: `递推法：依次计算每一项并累加\n数列：${sequence.join(', ')}`,
+            result: sum,
+            isOriginal: true
+        };
+    }
+
+    // 原版方法：通项公式法
+    function fibonacciSumMethod2(n) {
+        let sum = 0;
+        let terms = [];
+        for (let i = 1; i <= n; i++) {
+            let t = fibonacciFormula(i);
+            terms.push(t);
+            sum += t;
+        }
+        return {
+            name: "通项公式法（比内公式）",
+            process: `通项公式：F(n) = (φⁿ - ψⁿ)/√5，其中φ=(1+√5)/2，ψ=(1-√5)/2\n数列：${terms.join(', ')}`,
+            result: sum,
+            isOriginal: true
+        };
+    }
+
+    // 原版方法：矩阵快速幂法
+    function fibonacciSumMethod3(n) {
+        let sum = 0;
+        let terms = [];
+        for (let i = 1; i <= n; i++) {
+            let t = fibonacciMatrix(i);
+            terms.push(t);
+            sum += t;
+        }
+        return {
+            name: "矩阵快速幂法",
+            process: `矩阵法：利用矩阵 [[1,1],[1,0]]ⁿ⁻¹ 快速计算斐波那契数\n数列：${terms.join(', ')}`,
+            result: sum,
+            isOriginal: true
+        };
+    }
+
+    // 原版方法：恒等式法
+    function fibonacciSumMethod4(n) {
+        const fn2 = fibonacciMatrix(n + 2);
+        const sum = fn2 - 1;
+        return {
+            name: "恒等式法",
+            process: `重要恒等式：F₁+F₂+...+Fₙ = Fₙ₊₂ - 1\n计算 F(${n+2}) = ${fn2}`,
+            result: sum,
+            isOriginal: true
+        };
+    }
+
+    // 🤖 AI协助：特征根法
+    function fibonacciSumMethod5(n) {
+        const { sequence, sum } = fibonacciIterative(n);
+        return {
+            name: "特征根法 #AI协助",
+            process: `特征根法：由递推式F(n)=F(n-1)+F(n-2)，特征方程x²=x+1，解得特征根φ和ψ，得到通项公式，进而求和。\n前${n}项和 = ${sum}`,
+            result: sum,
+            isOriginal: false
+        };
+    }
+
+    // ========== 渲染函数 ==========
+    function renderParams() {
+        const container = document.getElementById('paramsContent');
+        if (!currentType) {
+            container.innerHTML = '<div class="hint">请先选择数列类型</div>';
+            return;
+        }
+        let html = '';
+        if (currentType === 'A') {
+            html = `
+                <div class="input-row"><label>首项 (a₁):</label><input type="number" step="any" id="ap_a"></div>
+                <div class="input-row"><label>末项 (an):</label><input type="number" step="any" id="ap_b"></div>
+                <div class="input-row"><label>项数 (n):</label><input type="number" step="any" id="ap_c"></div>
+                <div class="input-row"><label>公差 (d):</label><input type="number" step="any" id="ap_d"></div>
+                <div class="hint">示例：首项1，末项100，项数100，公差1</div>
+            `;
+        } else if (currentType === 'B') {
+            html = `
+                <div class="input-row"><label>首项 (a₁):</label><input type="number" step="any" id="gp_a"></div>
+                <div class="input-row"><label>公比 (q):</label><input type="number" step="any" id="gp_b"></div>
+                <div class="input-row"><label>项数 (n):</label><input type="number" step="any" id="gp_c"></div>
+                <div class="hint">示例：首项2，公比0.5，项数10</div>
+            `;
+        } else if (currentType === 'C') {
+            html = `
+                <div class="input-row"><label>项数 (n):</label><input type="number" step="1" id="sq_n"></div>
+                <div class="hint">平方数列：1² + 2² + ... + n²</div>
+            `;
+        } else if (currentType === 'D') {
+            html = `
+                <div class="input-row"><label>项数 (n):</label><input type="number" step="1" id="fib_n"></div>
+                <div class="hint">斐波那契数列：F(1)=1, F(2)=1, F(n)=F(n-1)+F(n-2)</div>
+            `;
+        }
+        container.innerHTML = html;
+        
+        if (currentType === 'A') {
+            paramsWidgets = { ap_a: document.getElementById('ap_a'), ap_b: document.getElementById('ap_b'), ap_c: document.getElementById('ap_c'), ap_d: document.getElementById('ap_d') };
+            if (paramsWidgets.ap_a) paramsWidgets.ap_a.value = '1';
+            if (paramsWidgets.ap_b) paramsWidgets.ap_b.value = '100';
+            if (paramsWidgets.ap_c) paramsWidgets.ap_c.value = '100';
+            if (paramsWidgets.ap_d) paramsWidgets.ap_d.value = '1';
+        } else if (currentType === 'B') {
+            paramsWidgets = { gp_a: document.getElementById('gp_a'), gp_b: document.getElementById('gp_b'), gp_c: document.getElementById('gp_c') };
+            if (paramsWidgets.gp_a) paramsWidgets.gp_a.value = '2';
+            if (paramsWidgets.gp_b) paramsWidgets.gp_b.value = '0.5';
+            if (paramsWidgets.gp_c) paramsWidgets.gp_c.value = '10';
+        } else if (currentType === 'C') {
+            paramsWidgets = { sq_n: document.getElementById('sq_n') };
+            if (paramsWidgets.sq_n) paramsWidgets.sq_n.value = '10';
+        } else if (currentType === 'D') {
+            paramsWidgets = { fib_n: document.getElementById('fib_n') };
+            if (paramsWidgets.fib_n) paramsWidgets.fib_n.value = '10';
+        }
+    }
+
+    function renderMethods() {
+        const methodSection = document.getElementById('methodSection');
+        const methodGroup = document.getElementById('methodGroup');
+        if (!currentType) {
+            methodSection.style.display = 'none';
+            return;
+        }
+        let methods = [];
+        if (currentType === 'A') {
+            methods = [
+                {text:'A. 倒序相加法', val:'A', desc:'倒序相加法', isOriginal: true},
+                {text:'B. 公差求和法', val:'B', desc:'公差求和法', isOriginal: true},
+                {text:'C. 平均值法 🤖', val:'C', desc:'平均值法 #AI协助', isOriginal: false}
+            ];
+        } else if (currentType === 'B') {
+            methods = [
+                {text:'A. 数列求和公式', val:'A', desc:'公式法', isOriginal: true},
+                {text:'B. 无穷递减等比数列求和', val:'B', desc:'无穷级数', isOriginal: true},
+                {text:'C. 错位相减法 🤖', val:'C', desc:'错位相减法 #AI协助', isOriginal: false}
+            ];
+        } else if (currentType === 'C') {
+            methods = [
+                {text:'A. 平方公式法', val:'A', desc:'平方和公式', isOriginal: true},
+                {text:'B. 组合数求和法', val:'B', desc:'组合数转化', isOriginal: true},
+                {text:'C. 立方差法 🤖', val:'C', desc:'立方差法 #AI协助', isOriginal: false}
+            ];
+        } else if (currentType === 'D') {
+            methods = [
+                {text:'A. 递推求和法', val:'A', desc:'递推累加', isOriginal: true},
+                {text:'B. 通项公式法', val:'B', desc:'比内公式', isOriginal: true},
+                {text:'C. 矩阵快速幂法', val:'C', desc:'矩阵运算', isOriginal: true},
+                {text:'D. 恒等式法', val:'D', desc:'Fₙ₊₂-1', isOriginal: true},
+                {text:'E. 特征根法 🤖', val:'E', desc:'特征根法 #AI协助', isOriginal: false}
+            ];
+        }
+        methodGroup.innerHTML = '';
+        methods.forEach(m => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.textContent = m.text;
+            btn.dataset.method = m.val;
+            btn.onclick = () => {
+                document.querySelectorAll('#methodGroup .btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentMethod = m.val;
+            };
+            methodGroup.appendChild(btn);
+        });
+        methodSection.style.display = 'block';
+        const firstBtn = methodGroup.querySelector('.btn');
+        if (firstBtn) {
+            firstBtn.classList.add('active');
+            currentMethod = methods[0].val;
+        }
+    }
+
+    function getParams() {
+        if (!currentType) return null;
+        try {
+            if (currentType === 'A') {
+                const a = parseFloat(paramsWidgets.ap_a.value);
+                const b = parseFloat(paramsWidgets.ap_b.value);
+                const c = parseFloat(paramsWidgets.ap_c.value);
+                const d = parseFloat(paramsWidgets.ap_d.value);
+                if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) return null;
+                return { a, b, c, d };
+            } else if (currentType === 'B') {
+                const a = parseFloat(paramsWidgets.gp_a.value);
+                const b = parseFloat(paramsWidgets.gp_b.value);
+                const c = parseFloat(paramsWidgets.gp_c.value);
+                if (isNaN(a) || isNaN(b) || isNaN(c)) return null;
+                return { a, b, c };
+            } else if (currentType === 'C') {
+                const n = parseInt(paramsWidgets.sq_n.value);
+                if (isNaN(n)) return null;
+                return { n };
+            } else if (currentType === 'D') {
+                const n = parseInt(paramsWidgets.fib_n.value);
+                if (isNaN(n) || n <= 0) return null;
+                return { n };
+            }
+        } catch(e) { return null; }
+        return null;
+    }
+
+    function calculate() {
+        const output = document.getElementById('outputText');
+        if (!currentType) { output.innerText = '⚠️ 请先选择数列类型'; return; }
+        if (!currentMethod) { output.innerText = '❓ 请选择一种求和方法'; return; }
+        const params = getParams();
+        if (!params) { output.innerText = '❌ 参数输入不完整或含有非法值，请检查所有输入框。'; return; }
+        
+        let result = null;
+        
+        try {
+            if (currentType === 'A') {
+                const { a, b, c, d } = params;
+                if (currentMethod === 'A') result = arithmeticSumMethod1(a, b, c);
+                else if (currentMethod === 'B') result = arithmeticSumMethod2(a, c, d);
+                else if (currentMethod === 'C') result = arithmeticSumMethod3(a, b, c);
+            } 
+            else if (currentType === 'B') {
+                const { a, b, c } = params;
+                if (a * b * c === 0) {
+                    output.innerText = '这不是一个满足首项、公比、项数非零的等比数列。';
+                    return;
+                }
+                if (currentMethod === 'A') result = geometricSumMethod1(a, b, c);
+                else if (currentMethod === 'B') {
+                    result = geometricSumMethod2(a, b);
+                    if (!result) {
+                        output.innerText = '这不是一个收敛的等比级数（公比绝对值需小于1）。';
+                        return;
+                    }
+                }
+                else if (currentMethod === 'C') result = geometricSumMethod3(a, b, c);
+            }
+            else if (currentType === 'C') {
+                const { n } = params;
+                if (n <= 0) { output.innerText = '项数不能小于等于0。'; return; }
+                if (currentMethod === 'A') result = squareSumMethod1(n);
+                else if (currentMethod === 'B') result = squareSumMethod2(n);
+                else if (currentMethod === 'C') result = squareSumMethod3(n);
+            }
+            else if (currentType === 'D') {
+                const { n } = params;
+                if (n <= 0) { output.innerText = '项数不能小于等于0。'; return; }
+                if (currentMethod === 'A') result = fibonacciSumMethod1(n);
+                else if (currentMethod === 'B') result = fibonacciSumMethod2(n);
+                else if (currentMethod === 'C') result = fibonacciSumMethod3(n);
+                else if (currentMethod === 'D') result = fibonacciSumMethod4(n);
+                else if (currentMethod === 'E') result = fibonacciSumMethod5(n);
+            }
+            
+            if (result) {
+                output.innerText = `${result.name}：\n\n${result.process}\n\n计算结果：Sn = ${result.result}`;
+            } else {
+                output.innerText = '计算过程出错，请检查参数。';
+            }
+        } catch(e) {
+            output.innerText = '计算错误：' + e.message;
+        }
+    }
+
+    function otherMethod() {
+        const output = document.getElementById('outputText');
+        output.innerText = '我还没学过这种方法欸，过段时间再问问吧QAQ';
+    }
+
+    function selectType(type) {
+        currentType = type;
+        document.querySelectorAll('#typeGroup .btn').forEach(btn => {
+            if (btn.dataset.type === type) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        renderParams();
+        renderMethods();
+        document.getElementById('outputText').innerText = '等待输入...';
+    }
+
+    // 事件绑定
+    document.querySelectorAll('#typeGroup .btn').forEach(btn => {
+        btn.onclick = () => selectType(btn.dataset.type);
+    });
+    document.getElementById('calcBtn').onclick = calculate;
+    document.getElementById('copyBtn').onclick = () => {
+        const text = document.getElementById('outputText').innerText;
+        if (text && text !== '等待输入...') {
+            navigator.clipboard.writeText(text);
+            alert('✓ 已复制到剪贴板');
+        }
+    };
+    document.getElementById('otherMethodBtn').onclick = otherMethod;
+    
+    // 初始化
+    selectType('A');
+</script>
+</body>
+</html>

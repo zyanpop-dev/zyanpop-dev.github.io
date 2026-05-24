@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游客数据可视化 · 宽屏版</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .chart {
+            height: 480px !important;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 m-0 p-0">
+    <!-- 全屏宽度，不限制最大宽度 -->
+    <div class="w-full px-8 py-10">
+        <h1 class="text-4xl font-bold text-center mb-10">📊 游客数据多维度可视化平台</h1>
+
+        <!-- 宽屏布局：大屏幕3列，中屏幕2列，小屏幕1列 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+
+            <!-- 1. 环形图：情感倾向 -->
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4">1. 环形图 - 评论情感分布</h3>
+                <canvas class="chart" id="chart1"></canvas>
+            </div>
+
+            <!-- 2. 柱状图：性别分布 -->
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4">2. 柱状图 - 性别游客数量</h3>
+                <canvas class="chart" id="chart2"></canvas>
+            </div>
+
+            <!-- 3. 折线图：月度游客趋势 -->
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4">3. 折线图 - 月度游客数量</h3>
+                <canvas class="chart" id="chart3"></canvas>
+            </div>
+
+            <!-- 4. 散点图：年龄 vs 满意度 -->
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4">4. 散点图 - 年龄与满意度关系</h3>
+                <canvas class="chart" id="chart4"></canvas>
+            </div>
+
+            <!-- 5. 直方图：游玩时长分布 -->
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4">5. 直方图 - 游玩时长分布</h3>
+                <canvas class="chart" id="chart5"></canvas>
+            </div>
+
+            <!-- 6. 雷达图：满意度维度分析 -->
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4">6. 雷达图 - 满意度多维度</h3>
+                <canvas class="chart" id="chart6"></canvas>
+            </div>
+
+            <!-- 7. 堆叠柱状图：月份情感 -->
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4">7. 堆叠柱状图 - 月度情感分布</h3>
+                <canvas class="chart" id="chart7"></canvas>
+            </div>
+
+            <!-- 8. 双轴图：时长 vs 满意度 -->
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4">8. 双轴图 - 时长与满意度</h3>
+                <canvas class="chart" id="chart8"></canvas>
+            </div>
+
+            <!-- 9. 极坐标图：年龄分布 -->
+            <div class="bg-white p-8 rounded-xl shadow col-span-1 md:col-span-2 xl:col-span-3">
+                <h3 class="text-xl font-bold mb-4">9. 极坐标图 - 年龄区间分布</h3>
+                <canvas class="chart" id="chart9"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+// 1. 环形图
+new Chart(document.getElementById('chart1'), {
+    type: 'doughnut',
+    data: {
+        labels: ['积极', '中性', '消极'],
+        datasets: [{ data: [45, 35, 20], backgroundColor: ['#4E79A7','#F28E2B','#E15759'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+
+// 2. 柱状图
+new Chart(document.getElementById('chart2'), {
+    type: 'bar',
+    data: {
+        labels: ['男性', '女性'],
+        datasets: [{ data: [2480, 2520], backgroundColor: ['#76B7B2','#59A14F'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+});
+
+// 3. 折线图
+new Chart(document.getElementById('chart3'), {
+    type: 'line',
+    data: {
+        labels: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        datasets: [{ data: [420,390,310,280,350,270,380,370,290,410,250,260], borderColor: '#4E79A7', tension: 0.4, fill: true }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+
+// 4. 散点图
+const scatter = [];
+for(let i=0;i<800;i++) scatter.push({x:Math.random()*67+15, y:Math.random()*4+1});
+new Chart(document.getElementById('chart4'), {
+    type: 'scatter',
+    data: { datasets: [{ data: scatter, backgroundColor: '#F28E2B', pointRadius: 4 }] },
+    options: { responsive: true, maintainAspectRatio: false, scales: { x: { title: { display: true, text: '年龄' }}, y: { title: { display: true, text: '满意度' }} } }
+});
+
+// 5. 直方图
+new Chart(document.getElementById('chart5'), {
+    type: 'bar',
+    data: {
+        labels: ['1-2天','3-4天','5-6天','7-8天','9-10天','11天以上'],
+        datasets: [{ data: [720,980,1210,890,650,550], backgroundColor: '#59A14F' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+
+// 6. 雷达图
+new Chart(document.getElementById('chart6'), {
+    type: 'radar',
+    data: {
+        labels: ['服务','环境','设施','体验','价格','交通'],
+        datasets: [{ data: [4.2,3.8,4.0,3.9,3.7,4.1], backgroundColor: 'rgba(118,183,178,0.2)', borderColor: '#76B7B2' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+
+// 7. 堆叠柱状图
+new Chart(document.getElementById('chart7'), {
+    type: 'bar',
+    data: {
+        labels: ['1月','2月','3月','4月','5月','6月'],
+        datasets: [
+            { data: [220,200,160,150,190,140], backgroundColor: '#4E79A7', stack: '1' },
+            { data: [150,140,110,90,120,100], backgroundColor: '#F28E2B', stack: '1' },
+            { data: [50,90,40,40,40,30], backgroundColor: '#E15759', stack: '1' }
+        ]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+
+// 8. 双轴图
+new Chart(document.getElementById('chart8'), {
+    type: 'line',
+    data: {
+        labels: ['1天','3天','5天','7天','9天','11天'],
+        datasets: [
+            { data: [2.8,3.2,3.7,3.9,3.6,3.2], borderColor: '#E15759', yAxisID: 'y' },
+            { data: [550,980,1210,890,650,420], backgroundColor: 'rgba(92,161,79,0.2)', type: 'bar', yAxisID: 'y1' }
+        ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { title: { text: '满意度' }, position: 'left' }, y1: { title: { text: '人数' }, position: 'right' } } }
+});
+
+// 9. 极坐标图
+new Chart(document.getElementById('chart9'), {
+    type: 'polarArea',
+    data: {
+        labels: ['15-25岁','26-35岁','36-45岁','46-55岁','56-65岁','66岁以上'],
+        datasets: [{ data: [680,1120,1350,990,620,240], backgroundColor: ['#4E79A7','#F28E2B','#E15759','#76B7B2','#59A14F','#EDC949'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+</script>
+</body>
+</html>
